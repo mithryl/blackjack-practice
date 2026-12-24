@@ -1,6 +1,6 @@
-# 21 · Blackjack practice
+# 21 · Blackjack Practice
 
-Practice basic strategy one hand at a time. Review an explanation after a missed decision, compare hands against the charts or practice counting through a shuffled shoe.
+21 is a blackjack trainer for practicing basic strategy and the Hi-Lo count. Choose a play against the dealer’s upcard, get feedback on the decision and track your streak.
 
 **Next.js · React · TypeScript**
 
@@ -19,15 +19,25 @@ Open [the local app](http://127.0.0.1:3000). Run `npm test` for the checks and `
 
 ## Practice modes
 
-- **Train** deals a hand and asks for a decision. Filter the drills by hard totals, soft totals or pairs.
-- **Chart** shows the strategy tables for a multi-deck game with the dealer standing on soft 17, doubling after splits and late surrender.
-- **Count** deals a six-deck shoe at an adjustable pace. Hide the running count to check yourself.
+### Train
 
-The [strategy module](src/data/strategy.ts) powers the charts and drills. Tests cover deck composition, Hi-Lo balance, pair priority and the fallback when surrender is unavailable. No accounts, real wagers or server credentials are involved.
+Choose **Hard**, **Soft** or **Pairs** to focus on a type of hand, or use **All** for a mixed drill. If you miss a decision, the trainer explains the recommended play.
 
-## Contributing
+### Chart
 
-Please include reproducible steps and the browser version in issue reports. Use fictional examples and leave out contact details, credentials, private logs and local file paths.
+Find your hand in the left column and the dealer’s upcard across the top. The tables use multi-deck rules with the dealer standing on soft 17, doubling allowed after splits and late surrender.
+
+### Count
+
+Choose one, two, six or eight decks. Use **Next Card** to deal manually or **Auto** to deal at a set pace. Enter your running count and choose **Check** to compare it with the trainer’s count.
+
+## How the drills work
+
+The [strategy module](src/data/strategy.ts) supplies both the drills and the charts. The tests cover deck composition, Hi-Lo balance, pair decisions and the fallback play when surrender is unavailable.
+
+## Reporting an issue
+
+For a strategy question, include both player cards, the dealer’s upcard and the play the trainer recommended. For a counting issue, include the deck count and dealing speed.
 
 ## License
 
